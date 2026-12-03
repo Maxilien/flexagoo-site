@@ -64,7 +64,8 @@
           ["About", home("#about")],
           ["Contact", "mailto:support@flexagoo.com"],
           ["Privacy", "/privacy.html"],
-          ["Terms", "/terms.html"]
+          ["Terms", "/terms.html"],
+          ["Delete account", "/delete-account.html"]
         ])}
       </div>
 

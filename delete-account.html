@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delete your FlexaGo account</title>
+  <meta name="description" content="How to delete your FlexaGo account and data, in the app or on this page, and what we keep.">
+  <link rel="icon" type="image/png" sizes="512x512" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/legal.css" />
+  <link rel="stylesheet" href="css/site-footer.css" />
+</head>
+<body>
+<main class="legal">
+
+<a class="back-link" href="/">← Back to FlexaGo</a>
+
+<h1>Delete your FlexaGo account</h1>
+<p class="updated">FlexaGo is run by Flexago LLC. This page explains how to delete your account and the data linked to it.</p>
+
+<section class="summary" aria-labelledby="ways-title">
+  <h2 id="ways-title">Three ways to delete your account</h2>
+  <ul>
+    <li><strong>In the app:</strong> open the menu, go to <strong>Account &amp; Identity</strong>, then <strong>Delete account</strong>, and confirm with your password.</li>
+    <li><strong>On this page:</strong> use the form below with the email and password you use in the app.</li>
+    <li><strong>By email:</strong> write to <a href="mailto:support@flexagoo.com">support@flexagoo.com</a> from the email on your account and ask us to delete it. We reply within 30 days.</li>
+  </ul>
+</section>
+
+<h2 id="form-title">Delete your account here</h2>
+<p>Deleting your account is permanent and cannot be undone. Finish or cancel any delivery in progress first.</p>
+
+<form id="deleteForm" class="delete-form" aria-labelledby="form-title" novalidate>
+  <label for="delEmail">Email</label>
+  <input id="delEmail" name="email" type="email" autocomplete="email" required>
+
+  <label for="delPassword">Password</label>
+  <input id="delPassword" name="password" type="password" autocomplete="current-password" required>
+
+  <label class="delete-confirm">
+    <input id="delConfirm" type="checkbox" required>
+    <span>I understand my account will be permanently deleted.</span>
+  </label>
+
+  <button id="delSubmit" type="submit">Delete my account</button>
+  <p id="delStatus" class="delete-status" role="status" aria-live="polite"></p>
+</form>
+<p>Forgot your password? Reset it in the app first, or email us instead.</p>
+
+<h2 id="deleted">What we delete</h2>
+<ul>
+  <li>Your profile: name, email, phone number, photo, date of birth and password.</li>
+  <li>Your traveler profile, if you have one: routes, vehicle, verification status and payout settings.</li>
+  <li>Your name and contact details on past deliveries, which we replace with “Deleted user”.</li>
+</ul>
+
+<h2 id="kept">What we keep, and for how long</h2>
+<ul>
+  <li><strong>Payment, payout and tax records:</strong> as long as tax and financial laws require, generally up to 7 years. Stripe keeps its own records under its own policy.</li>
+  <li><strong>Background check results:</strong> as long as the law requires. Checkr keeps its own records under its own policy.</li>
+  <li><strong>Delivery records without your name:</strong> so the other member's history stays accurate.</li>
+  <li><strong>Safety reports and blocks:</strong> as long as needed to protect members, so a removed person cannot simply sign up again.</li>
+</ul>
+<p>Read more in our <a href="privacy.html#retention">Privacy Policy</a>.</p>
+
+</main>
+<footer id="siteFooter"></footer>
+<script src="js/ad-tags.js"></script>
+<script src="js/site-footer.js"></script>
+<script src="js/site-location.js"></script>
+<script src="js/delete-account.js"></script>
+</body>
+</html>

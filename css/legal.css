@@ -77,3 +77,47 @@ body { margin: 0; background: var(--legal-bg); color: var(--legal-ink); }
   :root:not([data-theme="light"]) .legal th { background: #121826; }
   :root:not([data-theme="light"]) .legal .fill-in { background: #5c4a00; }
 }
+
+/* Delete account page */
+.legal .delete-form {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+  margin: 16px 0 8px;
+  padding: 20px;
+  border: 1px solid var(--legal-line);
+  border-radius: 14px;
+}
+.legal .delete-form label { font-weight: 600; }
+.legal .delete-form input[type="email"],
+.legal .delete-form input[type="password"] {
+  min-height: 44px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border: 1px solid var(--legal-line);
+  border-radius: 10px;
+  background: var(--legal-bg);
+  color: var(--legal-ink);
+  font: inherit;
+}
+.legal .delete-form .delete-confirm { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
+.legal .delete-form .delete-confirm input { width: 20px; height: 20px; margin-top: 4px; flex: none; }
+.legal .delete-form button {
+  min-height: 48px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 10px;
+  background: #b42318;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.legal .delete-form button:disabled { opacity: .6; cursor: wait; }
+.legal .delete-status { margin: 4px 0 0; min-height: 1.7em; color: var(--legal-muted); }
+.legal .delete-status.is-error { color: #b42318; }
+.legal .delete-status.is-success { color: #067647; font-weight: 600; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .legal .delete-status.is-error { color: #fda29b; }
+  :root:not([data-theme="light"]) .legal .delete-status.is-success { color: #75e0a7; }
+}
