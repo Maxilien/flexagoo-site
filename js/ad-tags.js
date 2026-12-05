@@ -98,7 +98,7 @@
   }
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest && event.target.closest('a[href*="app.flexagoo.com/signup"]');
+    const link = event.target.closest && event.target.closest('a[href*="/signup"]');
     if (link) track("signup");
   }, true);
 
