@@ -172,3 +172,43 @@
   .site-footer-trust { flex-direction: column; }
   .site-footer-bottom { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============================
+  APP STORE BADGE
+============================ */
+.store-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 22px;
+}
+.hero-content .store-row { justify-content: center; }
+.store-row-cta { justify-content: center; margin-top: 28px; }
+.store-badge,
+.store-badge:link,
+.store-badge:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 16px 6px 12px;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #a6a6a6;
+  text-decoration: none;
+  line-height: 1;
+  transition: transform .15s ease, background .15s ease;
+}
+.store-badge:hover { background: #1c1c1e; transform: translateY(-1px); }
+.store-badge:focus-visible { outline: 3px solid #4C8DFF; outline-offset: 3px; }
+.store-badge-logo { width: 22px; height: 26px; flex: none; }
+.store-badge-text { display: flex; flex-direction: column; text-align: left; }
+.store-badge-text small { font-size: 11px; font-weight: 400; letter-spacing: .01em; }
+.store-badge-text strong { font-size: 20px; font-weight: 600; letter-spacing: -.01em; margin-top: 2px; }
+.store-note { font-size: .9rem; opacity: .85; }
+.site-footer-brand .store-badge { margin-top: 16px; }
+@media (max-width: 600px) {
+  .hero-content .store-row, .store-row-cta { justify-content: center; flex-direction: column; }
+}
