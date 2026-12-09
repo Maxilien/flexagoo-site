@@ -1128,6 +1128,29 @@ function badge(text, type) {
   return `<span class="badge ${type}">${text}</span>`;
 }
 
+/* "Active now" / "Active 3h ago" from the last time the person used the app. */
+const ACTIVE_NOW_MS = 5 * 60 * 1000;
+function activityBadge(lastActiveAt) {
+  const t = lastActiveAt ? new Date(lastActiveAt).getTime() : NaN;
+  if (!Number.isFinite(t)) return badge("Not seen yet", "rejected");
+  const ago = Date.now() - t;
+  if (ago < ACTIVE_NOW_MS) return badge("Active now", "verified");
+  const min = Math.round(ago / 60000);
+  const hr = Math.round(ago / 3600000);
+  const day = Math.round(ago / 86400000);
+  const label =
+    min < 60 ? `Active ${min} min ago`
+    : hr < 24 ? `Active ${hr}h ago`
+    : day < 30 ? `Active ${day}d ago`
+    : `Active ${new Date(t).toLocaleDateString()}`;
+  return badge(label, ago < 86400000 ? "pending" : "rejected");
+}
+
+function areaText(user) {
+  const parts = [user.city, user.state].map(v => String(v || "").trim()).filter(Boolean);
+  return parts.length ? esc(parts.join(", ")) : "Not set";
+}
+
 function buildSenderTable(senders) {
   if (!Array.isArray(senders) || senders.length === 0) {
     return "<p>No senders found.</p>";
@@ -1140,6 +1163,7 @@ function buildSenderTable(senders) {
           <th>Name</th>
           <th>Email</th>
           <th>Phone</th>
+          <th>Activity</th>
           <th>DOB</th>
           <th>Address</th>
           <th>City</th>
@@ -1164,6 +1188,7 @@ function buildSenderTable(senders) {
         <td>${esc(name)}</td>
         <td>${esc(u.email || "—")}</td>
         <td>${esc(u.phone || "—")}</td>
+        <td>${activityBadge(u.lastActiveAt)}</td>
         <td>${esc(u.dob || "—")}</td>
         <td>${esc(u.address || "—")}</td>
         <td>${esc(u.city || "—")}</td>
@@ -1192,11 +1217,11 @@ function buildTravelerTable(travelers) {
           <th>Name</th>
           <th>Email</th>
           <th>Phone</th>
-          <th>Status</th>
+          <th>Activity</th>
           <th>Rating</th>
           <th>Verified</th>
           <th>Background</th>
-          <th>Last Location</th>
+          <th>Area</th>
         </tr>
       </thead>
       <tbody>
@@ -1208,22 +1233,16 @@ function buildTravelerTable(travelers) {
       `${user.firstName || ""} ${user.lastName || ""}`.trim() || "N/A";
 
     const statusBadge =
-      t.status === "online"
-        ? badge("Online", "verified")
-        : t.status === "on_delivery"
+      t.status === "on_delivery"
         ? badge("On Delivery", "pending")
-        : badge("Offline", "rejected");
+        : activityBadge(user.lastActiveAt);
 
     const verifiedBadge = t.verified
       ? badge("Verified ✓", "verified")
       : badge("Not Verified", "rejected");
 
-    const lastLocation =
-      t.location && t.location.coordinates
-        ? `Lat: ${t.location.coordinates[1].toFixed(
-            4
-          )}, Lng: ${t.location.coordinates[0].toFixed(4)}`
-        : "N/A";
+    // The app doesn't send GPS, so show the city and state from the profile.
+    const lastLocation = areaText(user);
 
     html += `
       <tr>
@@ -1848,10 +1867,12 @@ function renderTravelerMap(travelers) {
   });
 
   travelers.forEach(t => {
-    if (!t.location || !t.location.coordinates) return;
+    if (!t.location || !Array.isArray(t.location.coordinates)) return;
 
-    const lng = t.location.coordinates[0];
-    const lat = t.location.coordinates[1];
+    const lng = Number(t.location.coordinates[0]);
+    const lat = Number(t.location.coordinates[1]);
+    // [0, 0] is the empty default, not a real position.
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || (lat === 0 && lng === 0)) return;
     const user = t.user || {};
 
     const iconUrl =
