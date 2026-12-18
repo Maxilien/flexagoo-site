@@ -93,7 +93,7 @@
           <span id="footerLocation" class="site-footer-location" hidden></span>
           <button type="button" id="privacyChoicesOpen" class="site-footer-choices">Your privacy choices</button>
         </div>
-        <p class="site-footer-copy">© ${new Date().getFullYear()} Flexago LLC. All rights reserved. Formerly flexagoo.com.${onHome ? '<span class="site-footer-credit">Homepage videos created with Grok</span>' : ""}</p>
+        <p class="site-footer-copy">© ${new Date().getFullYear()} Flexago LLC. All rights reserved. Patent pending. Formerly flexagoo.com.${onHome ? '<span class="site-footer-credit">Homepage videos created with Grok</span>' : ""}</p>
       </div>
     </div>
 
