@@ -69,6 +69,8 @@
   background: #111; color: var(--footer-ink);
   font: inherit; font-size: 16px;
 }
+.site-footer-form select:invalid { color: rgba(255, 255, 255, .5); }
+.site-footer-form [hidden] { display: none !important; }
 .site-footer-form input::placeholder { color: rgba(255, 255, 255, .5); }
 .site-footer-form button {
   min-height: 46px; padding: 0 18px;
@@ -76,6 +78,7 @@
   background: var(--footer-accent); color: #fff;
   font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer;
 }
+.site-footer-form button { grid-column: 1 / -1; }
 .site-footer-form button:disabled { opacity: .6; cursor: progress; }
 .site-footer-message { grid-column: 1 / -1; min-height: 1.5em; font-size: .9rem; }
 .site-footer-message.ok { color: var(--footer-ok) !important; }

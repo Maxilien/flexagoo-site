@@ -189,3 +189,5 @@ body { background: var(--canvas); color: var(--ink); font-family: Inter, system-
 .launch-count span { font-size: .85rem; opacity: .75; }
 .launch-job { margin-top: 10px; font-weight: 600; }
 .launch-preview { width: 100%; height: 560px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: #fff; }
+.launch-reach { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.launch-reach h4 { margin: 0 0 8px; font-size: .95rem; }

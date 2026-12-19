@@ -1963,7 +1963,7 @@ async function loadLaunch() {
   try {
     const json = await adminFetch("/api/launch/announcement");
     if (!json.success) throw new Error(json.error || "Unable to load launch details.");
-    const { settings, counts, preview, job, waitlistBySource } = json.data;
+    const { settings, counts, preview, job, waitlistBySource, waitlistByCountry, waitlistByUsState } = json.data;
 
     const date = document.getElementById("launchDate");
     const cities = document.getElementById("launchCities");
@@ -1987,6 +1987,17 @@ async function loadLaunch() {
       ? `<table class="admin-table"><thead><tr><th>Source</th><th>Signups</th></tr></thead><tbody>${rows
           .map((r) => `<tr><td>${escapeLaunch(r.source)}</td><td>${r.count}</td></tr>`).join("")}</tbody></table>`
       : `<p class="promo-admin-help">No waitlist signups yet.</p>`;
+
+    let regionNames = null;
+    try { regionNames = new Intl.DisplayNames(["en"], { type: "region" }); } catch (e) {}
+    const reachTable = (rows, label, nameOf) => rows.length
+      ? `<table class="admin-table"><thead><tr><th>${label}</th><th>Signups</th></tr></thead><tbody>${rows
+          .map((r) => `<tr><td>${escapeLaunch(nameOf(r))}</td><td>${r.count}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="promo-admin-help">No signups yet.</p>`;
+    document.getElementById("launchCountries").innerHTML = reachTable(waitlistByCountry || [], "Country",
+      (r) => (r.country ? (regionNames && regionNames.of(r.country)) || r.country : "Not given"));
+    document.getElementById("launchUsStates").innerHTML = reachTable(waitlistByUsState || [], "State",
+      (r) => r.state || "Not given");
 
     renderLaunchJob(job);
     clearTimeout(launchPoll);

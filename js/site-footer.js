@@ -34,8 +34,16 @@
         <form id="waitlistForm" class="site-footer-form" novalidate>
           <label class="sr-only" for="waitlistEmail">Email address</label>
           <input id="waitlistEmail" type="email" autocomplete="email" required maxlength="254" placeholder="Email address" />
-          <label class="sr-only" for="waitlistCity">Your city</label>
-          <input id="waitlistCity" autocomplete="address-level2" maxlength="80" placeholder="Your city" />
+          <label class="sr-only" for="waitlistCountry">Country</label>
+          <select id="waitlistCountry" autocomplete="country" required>
+            <option value="">Country</option>
+          </select>
+          <label class="sr-only" for="waitlistUsState">State</label>
+          <select id="waitlistUsState" autocomplete="address-level1" hidden>
+            <option value="">State</option>
+          </select>
+          <label class="sr-only" for="waitlistState">State / province</label>
+          <input id="waitlistState" autocomplete="address-level1" maxlength="80" placeholder="State / province" />
           <label class="sr-only" for="waitlistRole">I want to</label>
           <select id="waitlistRole">
             <option value="both">Send and travel</option>
@@ -153,7 +161,9 @@
 
   const form = footer.querySelector("#waitlistForm");
   const email = footer.querySelector("#waitlistEmail");
-  const city = footer.querySelector("#waitlistCity");
+  const country = footer.querySelector("#waitlistCountry");
+  const usState = footer.querySelector("#waitlistUsState");
+  const stateText = footer.querySelector("#waitlistState");
   const role = footer.querySelector("#waitlistRole");
   const message = footer.querySelector("#waitlistMessage");
   const button = form.querySelector("button");
@@ -168,6 +178,69 @@
   const roleLabels = [...role.options].map((option) => option.textContent);
   const translateRoles = () => [...role.options].forEach((option, i) => { option.textContent = t(roleLabels[i]); });
   document.addEventListener("flexago:language", translateRoles);
+
+  // Country list, named in the page language and sorted. US visitors pick
+  // from a state list; everyone else types their state or province.
+  const COUNTRIES = ("AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ " +
+    "CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR " +
+    "GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP " +
+    "KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ " +
+    "NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW " +
+    "SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ " +
+    "UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW").split(" ");
+  const US_STATES = ["AL Alabama", "AK Alaska", "AZ Arizona", "AR Arkansas", "CA California", "CO Colorado", "CT Connecticut",
+    "DE Delaware", "DC District of Columbia", "FL Florida", "GA Georgia", "HI Hawaii", "ID Idaho", "IL Illinois", "IN Indiana",
+    "IA Iowa", "KS Kansas", "KY Kentucky", "LA Louisiana", "ME Maine", "MD Maryland", "MA Massachusetts", "MI Michigan",
+    "MN Minnesota", "MS Mississippi", "MO Missouri", "MT Montana", "NE Nebraska", "NV Nevada", "NH New Hampshire",
+    "NJ New Jersey", "NM New Mexico", "NY New York", "NC North Carolina", "ND North Dakota", "OH Ohio", "OK Oklahoma",
+    "OR Oregon", "PA Pennsylvania", "RI Rhode Island", "SC South Carolina", "SD South Dakota", "TN Tennessee", "TX Texas",
+    "UT Utah", "VT Vermont", "VA Virginia", "WA Washington", "WV West Virginia", "WI Wisconsin", "WY Wyoming"];
+
+  US_STATES.forEach((entry) => {
+    const option = document.createElement("option");
+    option.value = entry.slice(3);
+    option.textContent = entry.slice(3);
+    usState.appendChild(option);
+  });
+
+  const showStateField = () => {
+    const isUs = country.value === "US";
+    usState.hidden = !isUs;
+    stateText.hidden = isUs;
+  };
+
+  const fillCountries = () => {
+    const lang = document.documentElement.lang || "en";
+    let names;
+    try { names = new Intl.DisplayNames([lang, "en"], { type: "region" }); } catch (e) { names = null; }
+    const chosen = country.value;
+    country.options[0].textContent = t("Country");
+    usState.options[0].textContent = t("State");
+    [...country.options].slice(1).forEach((option) => option.remove());
+    COUNTRIES
+      .map((code) => ({ code, name: (names && names.of(code)) || code }))
+      .sort((a, b) => a.name.localeCompare(b.name, lang))
+      .forEach(({ code, name }) => {
+        const option = document.createElement("option");
+        option.value = code;
+        option.textContent = name;
+        country.appendChild(option);
+      });
+    country.value = chosen;
+  };
+
+  // Guess the country from the browser (en-US -> US); the visitor can change it.
+  const guessCountry = () => {
+    const tag = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    const region = (tag.split("-")[1] || "").toUpperCase();
+    return COUNTRIES.includes(region) ? region : "";
+  };
+
+  fillCountries();
+  country.value = guessCountry();
+  showStateField();
+  country.addEventListener("change", showStateField);
+  document.addEventListener("flexago:language", fillCountries);
 
   // Which QR code brought the visitor (saved by launch-banner.js), else "website".
   const savedSource = () => {
@@ -187,12 +260,20 @@
       return;
     }
 
+    if (!country.value) {
+      say("Please choose your country.", "bad");
+      country.focus();
+      return;
+    }
+
+    const state = country.value === "US" ? usState.value : stateText.value.trim();
+
     button.disabled = true;
     try {
       const res = await fetch(`${API}/api/waitlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value, city: city.value.trim(), role: role.value, source: savedSource() })
+        body: JSON.stringify({ email: value, country: country.value, state, role: role.value, source: savedSource() })
       });
       const json = await res.json().catch(() => ({}));
 
@@ -201,7 +282,10 @@
         return;
       }
 
+      const keepCountry = country.value;
       form.reset();
+      country.value = keepCountry;
+      showStateField();
       say("You're on the list. We'll email you at launch and when FlexaGo reaches your city.", "ok");
       if (window.FlexagoAds) window.FlexagoAds.track("waitlist");
     } catch (error) {
