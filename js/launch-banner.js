@@ -30,7 +30,7 @@
   };
 
   function render(info) {
-    const cities = info.cities && info.cities.length ? info.cities : ["Austin", "Houston", "San Antonio", "Dallas–Fort Worth"];
+    const cities = info.cities && info.cities.length ? info.cities : ["Texas"];
     let lead;
     if (info.live) lead = `${t("Now live in")} ${list(cities)}.`;
     else if (info.date) lead = `${t("Launching in")} ${list(cities)} ${t("on")} ${longDate(info.date)}.`;
