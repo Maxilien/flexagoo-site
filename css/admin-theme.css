@@ -181,3 +181,11 @@ body { background: var(--canvas); color: var(--ink); font-family: Inter, system-
 .admin-report-filter button { border: 0; background: transparent; color: var(--ink-soft); padding: 6px 14px; border-radius: 8px; font: inherit; font-weight: 600; cursor: pointer; }
 .admin-report-filter button.active { background: var(--brand-soft); color: var(--brand); }
 .admin-report-details { max-width: 320px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Launch tab */
+.launch-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 4px 0 12px; }
+.launch-count { padding: 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; display: flex; flex-direction: column; gap: 2px; }
+.launch-count strong { font-size: 1.5rem; }
+.launch-count span { font-size: .85rem; opacity: .75; }
+.launch-job { margin-top: 10px; font-weight: 600; }
+.launch-preview { width: 100%; height: 560px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: #fff; }

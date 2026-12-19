@@ -92,6 +92,21 @@
     "Email address": ["Correo electrónico", "Adresse e-mail", "Adrès imèl", "电子邮箱", "Endereço de e-mail"],
     "Your city": ["Tu ciudad", "Votre ville", "Vil ou", "您所在的城市", "Sua cidade"],
     "Join the waitlist": ["Unirme a la lista", "Rejoindre la liste", "Antre nan lis la", "加入候补名单", "Entrar na lista"],
+    "Get notified at launch": ["Recibe un aviso en el lanzamiento", "Soyez averti du lancement", "Resevwa yon avi lè n lanse", "上线时通知我", "Seja avisado no lançamento"],
+    "Anywhere in the world: leave your email and we'll tell you when FlexaGo launches and when it reaches your city.": ["Desde cualquier lugar del mundo: déjanos tu correo y te avisaremos cuando FlexaGo se lance y cuando llegue a tu ciudad.", "Où que vous soyez : laissez votre e-mail et nous vous préviendrons du lancement de FlexaGo et de son arrivée dans votre ville.", "Kèlkeswa kote ou ye nan mond lan: kite imèl ou epi n ap fè w konnen lè FlexaGo lanse ak lè li rive nan vil ou.", "无论您身在何处：留下邮箱，FlexaGo 上线以及进入您的城市时我们都会通知您。", "De qualquer lugar do mundo: deixe seu e-mail e avisaremos quando a FlexaGo for lançada e quando chegar à sua cidade."],
+    "I want to": ["Quiero", "Je veux", "Mwen vle", "我想", "Eu quero"],
+    "Send and travel": ["Enviar y viajar", "Envoyer et voyager", "Voye ak vwayaje", "寄件和出行", "Enviar e viajar"],
+    "Send packages": ["Enviar paquetes", "Envoyer des colis", "Voye koli", "寄送包裹", "Enviar pacotes"],
+    "Travel and earn": ["Viajar y ganar", "Voyager et gagner", "Vwayaje epi fè lajan", "出行赚钱", "Viajar e ganhar"],
+    "Notify me": ["Avísame", "Me prévenir", "Fè m konnen", "通知我", "Avise-me"],
+    "You're on the list. We'll email you at launch and when FlexaGo reaches your city.": ["Ya estás en la lista. Te escribiremos en el lanzamiento y cuando FlexaGo llegue a tu ciudad.", "Vous êtes sur la liste. Nous vous écrirons au lancement et quand FlexaGo arrivera dans votre ville.", "Ou nan lis la. N ap ekri w lè n lanse ak lè FlexaGo rive nan vil ou.", "您已加入名单。上线时以及 FlexaGo 进入您的城市时，我们会发邮件通知您。", "Você está na lista. Enviaremos um e-mail no lançamento e quando a FlexaGo chegar à sua cidade."],
+    "Now live in": ["Ya disponible en", "Disponible à", "Disponib kounye a nan", "现已上线：", "Já disponível em"],
+    "Launching in": ["Lanzamiento en", "Lancement à", "N ap lanse nan", "即将上线：", "Lançamento em"],
+    "Launching soon in": ["Muy pronto en", "Bientôt à", "Talè konsa nan", "即将上线：", "Em breve em"],
+    "on": ["el", "le", "le", "，上线日期", "em"],
+    "and": ["y", "et", "ak", "和", "e"],
+    "Get the app": ["Descarga la app", "Télécharger l'app", "Telechaje app la", "获取应用", "Baixe o app"],
+    "Sign up now as a founding traveler.": ["Regístrate ya como viajero fundador.", "Inscrivez-vous dès maintenant comme voyageur fondateur.", "Enskri kounye a kòm vwayajè fondatè.", "立即注册，成为创始旅行者。", "Cadastre-se agora como viajante fundador."],
     "You're on the list. We'll email you when FlexaGo reaches your city.": ["Ya estás en la lista. Te escribiremos cuando FlexaGo llegue a tu ciudad.", "Vous êtes sur la liste. Nous vous écrirons quand FlexaGo arrivera dans votre ville.", "Ou nan lis la. N ap ekri w lè FlexaGo rive nan vil ou.", "您已加入名单。FlexaGo 进入您的城市时我们会发邮件通知您。", "Você está na lista. Enviaremos um e-mail quando a FlexaGo chegar à sua cidade."],
     "Please enter a valid email address.": ["Introduce un correo electrónico válido.", "Veuillez saisir une adresse e-mail valide.", "Tanpri antre yon adrès imèl ki valab.", "请输入有效的电子邮箱。", "Digite um e-mail válido."],
     "Couldn't save that. Please try again.": ["No se pudo guardar. Inténtalo de nuevo.", "Enregistrement impossible. Veuillez réessayer.", "Nou pa t ka anrejistre sa. Tanpri eseye ankò.", "保存失败，请重试。", "Não foi possível salvar. Tente novamente."],
@@ -176,6 +191,8 @@
     });
 
     applyAll();
+    // Parts built from live data (the launch banner) re-render themselves.
+    document.dispatchEvent(new CustomEvent("flexago:language", { detail: language }));
   }
 
   window.FlexagoSiteI18n = { translate };

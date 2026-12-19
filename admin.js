@@ -69,6 +69,12 @@ const adminPageInformation = {
       "Create promo codes and track referral rewards."
   },
 
+  launch: {
+    title: "Launch",
+    description:
+      "Launch date, website and app banner, and the launch announcement email."
+  },
+
   analytics: {
     title: "Analytics",
     description:
@@ -233,6 +239,10 @@ function loadAdminTabData(
 
   if (tabName === "promos") {
     loadPromos();
+  }
+
+  if (tabName === "launch") {
+    loadLaunch();
   }
 
    if (tabName === "support") {
@@ -1911,3 +1921,131 @@ function renderTravelerMap(travelers) {
 openAdminTab(
   initialAdminTab
 );
+
+/* ============================================================
+   LAUNCH: date, banner and announcement email
+============================================================ */
+
+function adminSend(path, method, body) {
+  return fetch(API_BASE + path, {
+    method,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${localStorage.getItem("adminToken")}`
+    },
+    body: JSON.stringify(body || {})
+  }).then(async (res) => {
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json.success === false) throw new Error(json.error || `Request failed (${res.status})`);
+    return json;
+  });
+}
+
+let launchPoll = null;
+
+function launchSay(id, text, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = ok ? "#34d399" : "#f87171";
+}
+
+function renderLaunchJob(job) {
+  const el = document.getElementById("launchJob");
+  if (!el || !job) return;
+  if (job.status === "idle") { el.textContent = ""; return; }
+  const done = job.sent + job.failed;
+  const label = { sending: "Sending", done: "Finished", error: "Stopped" }[job.status] || job.status;
+  el.textContent = `${label}: ${job.sent} sent, ${job.failed} failed, ${Math.max(job.total - done, 0)} left of ${job.total}.${job.error ? " " + job.error : ""}`;
+}
+
+async function loadLaunch() {
+  try {
+    const json = await adminFetch("/api/launch/announcement");
+    if (!json.success) throw new Error(json.error || "Unable to load launch details.");
+    const { settings, counts, preview, job, waitlistBySource } = json.data;
+
+    const date = document.getElementById("launchDate");
+    const cities = document.getElementById("launchCities");
+    const address = document.getElementById("launchAddress");
+    // Don't overwrite what the admin is typing during progress updates.
+    if (document.activeElement !== date) date.value = settings.date || "";
+    if (document.activeElement !== cities) cities.value = (settings.cities || []).join(", ");
+    if (document.activeElement !== address) address.value = settings.mailingAddress || "";
+
+    document.getElementById("launchCounts").innerHTML = `
+      <div class="launch-count"><strong>${counts.recipients}</strong><span>people will get it</span></div>
+      <div class="launch-count"><strong>${counts.notYetSent}</strong><span>not sent yet</span></div>
+      <div class="launch-count"><strong>${counts.alreadySent}</strong><span>already sent</span></div>
+      <div class="launch-count"><strong>${counts.optedOut}</strong><span>unsubscribed</span></div>`;
+
+    document.getElementById("launchPreviewSubject").textContent = `Subject: ${preview.subject}`;
+    document.getElementById("launchPreview").srcdoc = preview.html;
+
+    const rows = waitlistBySource || [];
+    document.getElementById("launchSources").innerHTML = rows.length
+      ? `<table class="admin-table"><thead><tr><th>Source</th><th>Signups</th></tr></thead><tbody>${rows
+          .map((r) => `<tr><td>${escapeLaunch(r.source)}</td><td>${r.count}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="promo-admin-help">No waitlist signups yet.</p>`;
+
+    renderLaunchJob(job);
+    clearTimeout(launchPoll);
+    if (job.status === "sending") launchPoll = setTimeout(loadLaunch, 5000);
+  } catch (error) {
+    launchSay("launchFormMessage", error.message, false);
+  }
+}
+
+function escapeLaunch(text) {
+  return String(text).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+document.getElementById("launchForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  button.disabled = true;
+  try {
+    await adminSend("/api/launch", "PUT", {
+      date: document.getElementById("launchDate").value || null,
+      cities: document.getElementById("launchCities").value.split(",").map((c) => c.trim()).filter(Boolean),
+      mailingAddress: document.getElementById("launchAddress").value.trim()
+    });
+    launchSay("launchFormMessage", "Saved. The website and app banner update within a minute.", true);
+    loadLaunch();
+  } catch (error) {
+    launchSay("launchFormMessage", error.message, false);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("launchTestForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  button.disabled = true;
+  try {
+    await adminSend("/api/launch/announcement/test", "POST", { to: document.getElementById("launchTestTo").value.trim() });
+    launchSay("launchTestMessage", "Test sent. Check that inbox (and spam).", true);
+  } catch (error) {
+    launchSay("launchTestMessage", error.message, false);
+  } finally {
+    button.disabled = false;
+  }
+});
+
+document.getElementById("launchSendForm")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const button = event.submitter || event.target.querySelector("button");
+  const confirm = document.getElementById("launchSendConfirm");
+  button.disabled = true;
+  try {
+    const json = await adminSend("/api/launch/announcement/send", "POST", { confirm: confirm.value.trim() });
+    confirm.value = "";
+    launchSay("launchSendMessage", `Sending to ${json.data.total} people. You can leave this page; it keeps going.`, true);
+    loadLaunch();
+  } catch (error) {
+    launchSay("launchSendMessage", error.message, false);
+  } finally {
+    button.disabled = false;
+  }
+});

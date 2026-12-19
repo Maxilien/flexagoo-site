@@ -193,6 +193,18 @@
             </span>
           </button>
 
+          <button
+            type="button"
+            class="tab-btn admin-nav-item"
+            data-tab="launch"
+          >
+            <span class="admin-nav-icon"><i data-lucide="rocket"></i></span>
+
+            <span>
+              Launch
+            </span>
+          </button>
+
         </div>
 
         <!-- SUPPORT -->
@@ -898,6 +910,76 @@
             <h3 class="promo-admin-title">Rewards</h3>
             <p class="promo-admin-help">Referrals: $10 to each person after the new user's first completed delivery. Travelers: $15 after their first trip.</p>
             <div id="rewardsTable"></div>
+          </div>
+
+        </section>
+
+        <!-- =================================================
+             LAUNCH: date, banner and announcement email
+        ================================================== -->
+
+        <section
+          id="launch"
+          class="tab-section"
+          style="display:none;"
+        >
+
+          <div class="admin-section-header">
+            <div>
+              <h2>Launch</h2>
+              <p>Set the launch date shown on the website and in the app, and email everyone when you launch.</p>
+            </div>
+          </div>
+
+          <div class="admin-panel">
+            <h3 class="promo-admin-title">Launch details</h3>
+            <form id="launchForm" class="promo-admin-form">
+              <label>Launch date
+                <input id="launchDate" type="date" />
+              </label>
+              <label class="promo-admin-wide">Cities (comma separated)
+                <input id="launchCities" maxlength="300" placeholder="Austin, Houston, San Antonio, Dallas–Fort Worth" />
+              </label>
+              <label class="promo-admin-wide">Mailing address for emails (required by law)
+                <input id="launchAddress" maxlength="200" placeholder="Street, city, state, ZIP (a P.O. box works)" />
+              </label>
+              <button type="submit">Save</button>
+              <p id="launchFormMessage" class="promo-admin-message" role="status"></p>
+            </form>
+            <p class="promo-admin-help">With no date, the website and app say "Launching soon". On the launch day and after, they say FlexaGo is live, and the app banner goes away.</p>
+          </div>
+
+          <div class="admin-panel">
+            <h3 class="promo-admin-title">Launch announcement email</h3>
+            <div id="launchCounts" class="launch-counts"></div>
+            <p class="promo-admin-help">Goes to every app user and waitlist entry once, skipping people who unsubscribed. Each email has an unsubscribe link. Sending takes about 1.5 seconds per email.</p>
+            <form id="launchTestForm" class="promo-admin-form">
+              <label class="promo-admin-wide">Send a test to
+                <input id="launchTestTo" type="email" placeholder="you@example.com" autocomplete="email" />
+              </label>
+              <button type="submit">Send test</button>
+              <p id="launchTestMessage" class="promo-admin-message" role="status"></p>
+            </form>
+            <form id="launchSendForm" class="promo-admin-form">
+              <label class="promo-admin-wide">Type SEND to email everyone
+                <input id="launchSendConfirm" autocomplete="off" placeholder="SEND" />
+              </label>
+              <button type="submit">Send announcement</button>
+              <p id="launchSendMessage" class="promo-admin-message" role="status"></p>
+            </form>
+            <div id="launchJob" class="launch-job" role="status" aria-live="polite"></div>
+          </div>
+
+          <div class="admin-panel">
+            <h3 class="promo-admin-title">Email preview</h3>
+            <p id="launchPreviewSubject" class="promo-admin-help"></p>
+            <iframe id="launchPreview" class="launch-preview" title="Launch email preview" sandbox></iframe>
+          </div>
+
+          <div class="admin-panel">
+            <h3 class="promo-admin-title">Waitlist by source</h3>
+            <p class="promo-admin-help">Where waitlist signups came from: the website, or which QR code (school, shirt, poster, phone).</p>
+            <div id="launchSources"></div>
           </div>
 
         </section>

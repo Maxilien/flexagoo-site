@@ -28,15 +28,21 @@
       <section class="site-footer-waitlist" aria-labelledby="waitlistTitle">
         <div>
           <p class="site-footer-badge"><span aria-hidden="true">●</span> <span>Launching first in Texas</span></p>
-          <h2 id="waitlistTitle">Not in Texas yet?</h2>
-          <p>Leave your email and we'll tell you when FlexaGo reaches your city.</p>
+          <h2 id="waitlistTitle">Get notified at launch</h2>
+          <p>Anywhere in the world: leave your email and we'll tell you when FlexaGo launches and when it reaches your city.</p>
         </div>
         <form id="waitlistForm" class="site-footer-form" novalidate>
           <label class="sr-only" for="waitlistEmail">Email address</label>
           <input id="waitlistEmail" type="email" autocomplete="email" required maxlength="254" placeholder="Email address" />
           <label class="sr-only" for="waitlistCity">Your city</label>
           <input id="waitlistCity" autocomplete="address-level2" maxlength="80" placeholder="Your city" />
-          <button type="submit">Join the waitlist</button>
+          <label class="sr-only" for="waitlistRole">I want to</label>
+          <select id="waitlistRole">
+            <option value="both">Send and travel</option>
+            <option value="sender">Send packages</option>
+            <option value="traveler">Travel and earn</option>
+          </select>
+          <button type="submit">Notify me</button>
           <p id="waitlistMessage" class="site-footer-message" role="status" aria-live="polite"></p>
         </form>
       </section>
@@ -148,6 +154,7 @@
   const form = footer.querySelector("#waitlistForm");
   const email = footer.querySelector("#waitlistEmail");
   const city = footer.querySelector("#waitlistCity");
+  const role = footer.querySelector("#waitlistRole");
   const message = footer.querySelector("#waitlistMessage");
   const button = form.querySelector("button");
   const t = (text) => (window.FlexagoSiteI18n ? window.FlexagoSiteI18n.translate(text) : text);
@@ -155,6 +162,19 @@
   const say = (text, kind) => {
     message.textContent = t(text);
     message.className = `site-footer-message ${kind || ""}`;
+  };
+
+  // The site translator skips <option> text, so the role choices translate here.
+  const roleLabels = [...role.options].map((option) => option.textContent);
+  const translateRoles = () => [...role.options].forEach((option, i) => { option.textContent = t(roleLabels[i]); });
+  document.addEventListener("flexago:language", translateRoles);
+
+  // Which QR code brought the visitor (saved by launch-banner.js), else "website".
+  const savedSource = () => {
+    try {
+      const fromUrl = new URLSearchParams(location.search).get("qr");
+      return fromUrl || sessionStorage.getItem("flexagoSource") || "website";
+    } catch (e) { return "website"; }
   };
 
   form.addEventListener("submit", async (event) => {
@@ -172,7 +192,7 @@
       const res = await fetch(`${API}/api/waitlist`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value, city: city.value.trim() })
+        body: JSON.stringify({ email: value, city: city.value.trim(), role: role.value, source: savedSource() })
       });
       const json = await res.json().catch(() => ({}));
 
@@ -182,7 +202,7 @@
       }
 
       form.reset();
-      say("You're on the list. We'll email you when FlexaGo reaches your city.", "ok");
+      say("You're on the list. We'll email you at launch and when FlexaGo reaches your city.", "ok");
       if (window.FlexagoAds) window.FlexagoAds.track("waitlist");
     } catch (error) {
       say("Couldn't save that. Please try again.", "bad");

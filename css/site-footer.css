@@ -58,10 +58,11 @@
 
 .site-footer-form {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
   gap: 10px;
 }
-.site-footer-form input {
+.site-footer-form input,
+.site-footer-form select {
   min-height: 46px; width: 100%; min-width: 0;
   padding: 0 14px;
   border: 1px solid var(--footer-line); border-radius: 10px;
@@ -212,3 +213,17 @@
 @media (max-width: 600px) {
   .hero-content .store-row, .store-row-cta { justify-content: center; flex-direction: column; }
 }
+
+/* Launch banner (top of the homepage) */
+.launch-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: 6px 12px;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: #0b1a3a; color: #fff;
+  font-size: .95rem; line-height: 1.4; text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+.launch-banner-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; flex: none; }
+.launch-banner-text { font-weight: 600; }
+.launch-banner-link { color: #7cc4ff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.launch-banner-link:hover { color: #fff; }
