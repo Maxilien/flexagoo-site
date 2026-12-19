@@ -110,7 +110,7 @@
     "on": ["el", "le", "le", "，上线日期", "em"],
     "and": ["y", "et", "ak", "和", "e"],
     "Get the app": ["Descarga la app", "Télécharger l'app", "Telechaje app la", "获取应用", "Baixe o app"],
-    "Sign up now as a founding traveler.": ["Regístrate ya como viajero fundador.", "Inscrivez-vous dès maintenant comme voyageur fondateur.", "Enskri kounye a kòm vwayajè fondatè.", "立即注册，成为创始旅行者。", "Cadastre-se agora como viajante fundador."],
+    "Sign up now as a founding sender or traveler.": ["Regístrate ya como remitente o viajero fundador.", "Inscrivez-vous dès maintenant comme expéditeur ou voyageur fondateur.", "Enskri kounye a kòm moun k ap voye oswa vwayajè fondatè.", "立即注册，成为创始寄件人或旅行者。", "Cadastre-se agora como remetente ou viajante fundador."],
     "You're on the list. We'll email you when FlexaGo reaches your city.": ["Ya estás en la lista. Te escribiremos cuando FlexaGo llegue a tu ciudad.", "Vous êtes sur la liste. Nous vous écrirons quand FlexaGo arrivera dans votre ville.", "Ou nan lis la. N ap ekri w lè FlexaGo rive nan vil ou.", "您已加入名单。FlexaGo 进入您的城市时我们会发邮件通知您。", "Você está na lista. Enviaremos um e-mail quando a FlexaGo chegar à sua cidade."],
     "Please enter a valid email address.": ["Introduce un correo electrónico válido.", "Veuillez saisir une adresse e-mail valide.", "Tanpri antre yon adrès imèl ki valab.", "请输入有效的电子邮箱。", "Digite um e-mail válido."],
     "Couldn't save that. Please try again.": ["No se pudo guardar. Inténtalo de nuevo.", "Enregistrement impossible. Veuillez réessayer.", "Nou pa t ka anrejistre sa. Tanpri eseye ankò.", "保存失败，请重试。", "Não foi possível salvar. Tente novamente."],

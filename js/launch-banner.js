@@ -35,7 +35,7 @@
     if (info.live) lead = `${t("Now live in")} ${list(cities)}.`;
     else if (info.date) lead = `${t("Launching in")} ${list(cities)} ${t("on")} ${longDate(info.date)}.`;
     else lead = `${t("Launching soon in")} ${list(cities)}.`;
-    const action = info.live ? t("Get the app") : t("Sign up now as a founding traveler.");
+    const action = info.live ? t("Get the app") : t("Sign up now as a founding sender or traveler.");
 
     let bar = document.getElementById("launchBanner");
     if (!bar) {
